@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bobba Math Cup - Kedai Wang Boba</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF9F2; /* Soft creamy milk tea color */
+      background-image: radial-gradient(#FFE6D0 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    
+    /* Duolingo 3D Button Press Effect */
+    .btn-3d {
+      position: relative;
+      transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-bottom-width: 6px;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+    }
+
+    /* Floating Animations */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    .mascot-float {
+      animation: float-slow 3s ease-in-out infinite;
+    }
+
+    @keyframes pearl-up {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+    .pearl-bubble {
+      position: fixed;
+      bottom: -50px;
+      background-color: #3D2B1F;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+      animation: pearl-up 12s linear infinite;
+    }
+
+    /* Cute Shop Awning Styling */
+    .awning-stripe-pink {
+      background-color: #FF8EA2;
+    }
+    .awning-stripe-white {
+      background-color: #FFF;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5EB;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF8EA2;
+      border-radius: 10px;
+      border: 2px solid #FFF5EB;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+  <!-- BACKGROUND FLOATING BOBA PEARLS -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="pearl-bubble" style="left: 5%; width: 24px; height: 24px; animation-delay: 0s; animation-duration: 10s;"></div>
+    <div class="pearl-bubble" style="left: 15%; width: 16px; height: 16px; animation-delay: 3s; animation-duration: 14s;"></div>
+    <div class="pearl-bubble" style="left: 45%; width: 30px; height: 30px; animation-delay: 1s; animation-duration: 18s;"></div>
+    <div class="pearl-bubble" style="left: 75%; width: 20px; height: 20px; animation-delay: 5s; animation-duration: 12s;"></div>
+    <div class="pearl-bubble" style="left: 90%; width: 28px; height: 28px; animation-delay: 2s; animation-duration: 15s;"></div>
+  </div>
+
+  <!-- HEADER & AWNING DECORATION (BOBA SHOP FRONT) -->
+  <div class="relative z-30">
+    <!-- Awning Striped Roof -->
+    <div class="h-8 w-full flex shadow-md">
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+      <div class="flex-1 awning-stripe-pink"></div>
+      <div class="flex-1 awning-stripe-white"></div>
+    </div>
+    <!-- Scallop bottom edges of awning -->
+    <div class="w-full h-4 flex -mt-0.5">
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-[#FF8EA2] rounded-b-full"></div>
+      <div class="flex-1 h-4 bg-white rounded-b-full"></div>
+    </div>
+
+    <!-- Active Navigation Header -->
+    <header class="p-4 flex justify-between items-center bg-white/90 backdrop-blur-md border-b-4 border-orange-100">
+      <div class="flex items-center gap-3">
+        <!-- Back Button -->
+        <button id="global-back-btn" class="hidden btn-3d bg-pink-400 hover:bg-pink-500 text-white font-extrabold py-2 px-4 rounded-2xl border-pink-600 flex items-center gap-2 text-sm shadow animate-pulse">
+          <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Kembali
+        </button>
+        <span class="text-2xl font-black text-orange-600 flex items-center gap-2">
+          🧋 <span class="hidden sm:inline bg-gradient-to-r from-orange-600 to-pink-500 bg-clip-text text-transparent">Kedai Bobba Pintar</span>
+        </span>
+      </div>
+      
+      <!-- Sound toggle & Store Banner -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSound()" id="sound-toggle" class="p-2 bg-yellow-100 hover:bg-yellow-200 rounded-full border-2 border-yellow-400 transition-all text-xl" title="Bunyi">
+          🔊
+        </button>
+        <span class="bg-purple-100 text-purple-700 font-extrabold px-3 py-1 rounded-full text-xs border-2 border-purple-300 shadow-sm">
+          Menu Hari Ini 📋
+        </span>
+      </div>
+    </header>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-4xl w-full mx-auto p-4 flex flex-col justify-center z-20 relative">
+    
+    <!-- PAGE 1: START SCREEN & FAMILY SCOREBOARD TRACER -->
+    <div id="page-start" class="space-y-6">
+      
+      <!-- Interactive Boba Shop Counter illustration -->
+      <div class="text-center space-y-4">
+        
+        <!-- Bobba Milk Tea Shop Backdrop -->
+        <div class="relative bg-white/85 p-6 rounded-3xl border-4 border-orange-300 shadow-2xl max-w-md mx-auto overflow-hidden">
+          
+          <!-- Mascot & counter elements (No menu above mascot) -->
+          <div class="pt-4 pb-4">
+            <div class="mascot-float inline-block relative">
+              <!-- Premium Bobba Mascot Drawing -->
+              <svg class="w-44 h-44 mx-auto" viewBox="0 0 200 200">
+                <!-- Cup shadow -->
+                <ellipse cx="100" cy="180" rx="45" ry="8" fill="#EAD5C3" opacity="0.6"/>
+                <!-- Cute Straw -->
+                <path d="M120,20 L135,10 C140,7 148,11 145,18 L125,70" stroke="#FF85B3" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <path d="M122,25 L133,17" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+                <!-- Cup Body (Transparent Milk Tea) -->
+                <path d="M60,60 L70,160 C71,170 80,175 100,175 C120,175 129,170 130,160 L140,60 Z" fill="#F3D1B0"/>
+                <!-- Splash milk waves -->
+                <path d="M70,160 C71,170 80,175 100,175 C120,175 129,170 130,160 L127,130 C110,135 90,135 73,130 Z" fill="#DDB088"/>
+                <ellipse cx="100" cy="60" rx="40" ry="10" fill="#FFF" stroke="#EAD5C3" stroke-width="4"/>
+                <!-- Bobas inside -->
+                <circle cx="85" cy="150" r="10" fill="#3D2B1F"/>
+                <circle cx="100" cy="160" r="9" fill="#3D2B1F"/>
+                <circle cx="115" cy="148" r="11" fill="#3D2B1F"/>
+                <circle cx="93" cy="138" r="10" fill="#3D2B1F"/>
+                <circle cx="110" cy="161" r="8" fill="#5C4033"/>
+                <!-- Cheeks & Eyes -->
+                <circle cx="80" cy="105" r="8" fill="#FF8EA2" opacity="0.9"/>
+                <circle cx="120" cy="105" r="8" fill="#FF8EA2" opacity="0.9"/>
+                <!-- Shiny big anime eyes -->
+                <circle cx="85" cy="98" r="6" fill="#222"/>
+                <circle cx="115" cy="98" r="6" fill="#222"/>
+                <circle cx="87" cy="95" r="2.5" fill="#FFF"/>
+                <circle cx="117" cy="95" r="2.5" fill="#FFF"/>
+                <circle cx="83" cy="100" r="1" fill="#FFF"/>
+                <circle cx="113" cy="100" r="1" fill="#FFF"/>
+                <!-- Sweet Smile -->
+                <path d="M95,110 Q100,116 105,110" stroke="#222" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </svg>
+              <!-- Speech Bubble -->
+              <div class="absolute -top-3 -right-14 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-black px-4 py-2 rounded-2xl shadow-xl text-md transform rotate-6 border-2 border-white">
+                Jom kita main! 🧋✨
+              </div>
+            </div>
+          </div>
+          
+          <!-- Store Counter Platform -->
+          <div class="bg-amber-800 h-6 w-full rounded-xl border-t-2 border-amber-600 shadow-inner flex justify-around px-4">
+            <span class="w-2 h-2 rounded-full bg-amber-900"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-900"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-900"></span>
+          </div>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 tracking-tight drop-shadow-sm">
+          Bobba Math Cup!
+        </h1>
+        <p class="text-slate-600 font-extrabold max-w-md mx-auto text-sm sm:text-base">
+          Kumpul mutiara boba manis sambil menguasai dunia WANG Malaysia! Cemerlang & Ceria! 🧋
+        </p>
+      </div>
+
+      <!-- Player Registration Card (Updated labels and input) -->
+      <div class="bg-white p-6 rounded-3xl border-4 border-orange-200 shadow-2xl space-y-4 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-24 h-24 bg-orange-100 rounded-full opacity-30 pointer-events-none"></div>
+        
+        <h3 class="text-xl font-black text-orange-600 flex items-center gap-2">
+          <span>🥤</span> Masukkan nama pemain comel
+        </h3>
+        
+        <div>
+          <input type="text" id="player-name" placeholder="Tulis nama anda di sini..." class="w-full px-4 py-3 rounded-2xl border-4 border-orange-100 focus:border-orange-400 outline-none font-bold text-lg bg-orange-50/50 text-slate-700 placeholder-slate-400">
+        </div>
+
+        <!-- Local Family Score Trace -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="bg-purple-50 p-4 rounded-2xl border-4 border-purple-100">
+            <label class="block text-purple-800 font-black text-xs mb-1">KOD KELUARGA (Penyimpanan Tempatan):</label>
+            <div class="flex gap-2">
+              <input type="text" id="family-code" placeholder="Cth: KELUARGA_ALIF" class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 focus:border-purple-400 focus:outline-none font-bold uppercase text-xs">
+              <button onclick="searchFamilyScores()" class="btn-3d bg-purple-500 hover:bg-purple-600 text-white border-purple-700 px-4 py-1.5 rounded-xl text-xs font-black whitespace-nowrap">
+                Cari
+              </button>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-center p-3 bg-pink-50 rounded-2xl border-2 border-pink-100 text-center">
+            <p class="text-xs text-pink-700 font-extrabold leading-relaxed">
+              ⭐ Rekod markah disimpan terus pada peranti ini secara selamat untuk semakan ibu bapa pada bila-bila masa!
+            </p>
+          </div>
+        </div>
+
+        <button onclick="goToSetup()" class="w-full btn-3d bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 hover:from-orange-600 hover:to-pink-600 text-white font-black py-4 rounded-2xl border-orange-700 text-xl shadow-lg mt-2">
+          Jom mula! ➔
+        </button>
+      </div>
+
+      <!-- Family Scoreboard Area -->
+      <div id="family-scoreboard-section" class="hidden bg-white p-6 rounded-3xl border-4 border-purple-200 shadow-2xl space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="text-lg font-black text-purple-700 flex items-center gap-2">
+            <span>🏆</span> Rekod Prestasi Keluarga: <span id="display-family-code" class="text-pink-600 font-black"></span>
+          </h3>
+          <button onclick="closeFamilyScore()" class="bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 font-black px-3 py-1 rounded-xl text-xs transition-colors">Tutup ✕</button>
+        </div>
+        
+        <div class="overflow-x-auto max-h-60 overflow-y-auto pr-1">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="bg-purple-100 text-purple-800">
+                <th class="p-3 rounded-l-xl text-xs font-extrabold uppercase">Tarikh</th>
+                <th class="p-3 text-xs font-extrabold uppercase">Nama</th>
+                <th class="p-3 text-xs font-extrabold uppercase">Kategori</th>
+                <th class="p-3 text-xs font-extrabold uppercase">Tahap</th>
+                <th class="p-3 text-center rounded-r-xl text-xs font-extrabold uppercase">Skor</th>
+              </tr>
+            </thead>
+            <tbody id="family-score-rows" class="font-bold text-slate-700 divide-y divide-purple-50">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: SETUP OPTIONS (DIFFICULTY, CATEGORIES, QTY) -->
+    <div id="page-setup" class="hidden space-y-6">
+      <div class="text-center bg-white/70 backdrop-blur p-4 rounded-2xl border-2 border-orange-100 inline-block mx-auto w-full">
+        <span class="text-4xl animate-bounce inline-block">📋</span>
+        <h2 class="text-3xl font-black text-slate-800">Sediakan Resipi Matematik</h2>
+        <p class="text-slate-500 font-bold">Pilih pelbagai resipi kegemaran anda (Boleh pilih lebih dari 1)</p>
+      </div>
+
+      <!-- Multi-select Categories -->
+      <div class="bg-white p-6 rounded-3xl border-4 border-blue-200 shadow-xl space-y-4">
+        <span class="text-lg font-black text-blue-600 flex items-center gap-2">
+          🎯 Pilih Kategori Menu Wang:
+        </span>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" id="categories-container">
+          <!-- Kenali Wang -->
+          <button type="button" onclick="toggleCategory('kenali')" id="cat-kenali" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-orange-100 p-2 rounded-xl">🪙</span>
+            <div>
+              <div class="text-sm text-slate-800">Kenali Wang</div>
+              <div class="text-[10px] text-slate-400">Rupa syiling & kertas</div>
+            </div>
+          </button>
+
+          <!-- Nilai Wang -->
+          <button type="button" onclick="toggleCategory('nilai')" id="cat-nilai" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-yellow-100 p-2 rounded-xl">💵</span>
+            <div>
+              <div class="text-sm text-slate-800">Nilai Wang</div>
+              <div class="text-[10px] text-slate-400">Kira jumlah wang</div>
+            </div>
+          </button>
+
+          <!-- Tambah Wang -->
+          <button type="button" onclick="toggleCategory('tambah')" id="cat-tambah" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-green-100 p-2 rounded-xl">➕</span>
+            <div>
+              <div class="text-sm text-slate-800">Tambah Wang</div>
+              <div class="text-[10px] text-slate-400">Ringgit & Sen</div>
+            </div>
+          </button>
+
+          <!-- Tolak Wang -->
+          <button type="button" onclick="toggleCategory('tolak')" id="cat-tolak" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-red-100 p-2 rounded-xl">➖</span>
+            <div>
+              <div class="text-sm text-slate-800">Tolak Wang</div>
+              <div class="text-[10px] text-slate-400">Belanja & Baki wang</div>
+            </div>
+          </button>
+
+          <!-- Darab Wang -->
+          <button type="button" onclick="toggleCategory('darab')" id="cat-darab" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-pink-100 p-2 rounded-xl">✖️</span>
+            <div>
+              <div class="text-sm text-slate-800">Darab Wang</div>
+              <div class="text-[10px] text-slate-400">Gandaan harga barang</div>
+            </div>
+          </button>
+
+          <!-- Bahagi Wang -->
+          <button type="button" onclick="toggleCategory('bahagi')" id="cat-bahagi" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-purple-100 p-2 rounded-xl">➗</span>
+            <div>
+              <div class="text-sm text-slate-800">Bahagi Wang</div>
+              <div class="text-[10px] text-slate-400">Kongsi sama rata</div>
+            </div>
+          </button>
+
+          <!-- Celik Wang -->
+          <button type="button" onclick="toggleCategory('celik')" id="cat-celik" class="cat-btn p-3.5 rounded-2xl border-4 border-slate-200 hover:bg-slate-50 font-black text-left flex items-center gap-3 transition-all">
+            <span class="text-2xl bg-blue-100 p-2 rounded-xl">💡</span>
+            <div>
+              <div class="text-sm text-slate-800">Celik Wang & Pecahan</div>
+              <div class="text-[10px] text-slate-400">Tabung & Pecahan Warna</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Config Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Difficulty selection -->
+        <div class="bg-white p-6 rounded-3xl border-4 border-yellow-200 shadow-xl flex flex-col justify-between space-y-4">
+          <span class="text-lg font-black text-yellow-600 flex items-center gap-2">
+            💪 Tahap Cabaran:
+          </span>
+          <div class="space-y-2 flex-grow">
+            <button onclick="setDifficulty('easy')" id="diff-easy" class="diff-btn w-full p-3 rounded-2xl border-4 border-slate-200 font-black text-sm text-left transition-all">
+              🟢 Mudah
+            </button>
+            <button onclick="setDifficulty('medium')" id="diff-medium" class="diff-btn w-full p-3 rounded-2xl border-4 border-slate-200 font-black text-sm text-left transition-all">
+              🟡 Sederhana
+            </button>
+            <button onclick="setDifficulty('pro')" id="diff-pro" class="diff-btn w-full p-3 rounded-2xl border-4 border-slate-200 font-black text-sm text-left transition-all">
+              🔴 Pro (Masa Singkat)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity of questions -->
+        <div class="bg-white p-6 rounded-3xl border-4 border-pink-200 shadow-xl flex flex-col justify-between space-y-4">
+          <span class="text-lg font-black text-pink-600 flex items-center gap-2">
+            📊 Jumlah Soalan:
+          </span>
+          <div class="grid grid-cols-3 gap-2 flex-grow items-center">
+            <button onclick="setQuantity(10)" id="qty-10" class="qty-btn p-4 rounded-2xl border-4 border-slate-200 font-black text-center text-lg transition-all">10</button>
+            <button onclick="setQuantity(25)" id="qty-25" class="qty-btn p-4 rounded-2xl border-4 border-slate-200 font-black text-center text-lg transition-all">25</button>
+            <button onclick="setQuantity(50)" id="qty-50" class="qty-btn p-4 rounded-2xl border-4 border-slate-200 font-black text-center text-lg transition-all">50</button>
+          </div>
+        </div>
+
+        <!-- Game mode (Biasa / Cabaran) -->
+        <div class="bg-white p-6 rounded-3xl border-4 border-purple-200 shadow-xl flex flex-col justify-between space-y-4">
+          <span class="text-lg font-black text-purple-600 flex items-center gap-2">
+            ⚡ Mod Permainan:
+          </span>
+          <div class="space-y-2 flex-grow">
+            <button onclick="setMode('biasa')" id="mode-biasa" class="mode-btn w-full p-3 rounded-2xl border-4 border-slate-200 font-black text-sm text-left transition-all">
+              🍦 Mod Biasa (Santai)
+            </button>
+            <button onclick="setMode('cabaran')" id="mode-cabaran" class="mode-btn w-full p-3 rounded-2xl border-4 border-slate-200 font-black text-sm text-left transition-all">
+              ⏳ Mod Cabaran
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Start button -->
+      <button onclick="startGame()" class="w-full btn-3d bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-black py-4 rounded-3xl border-green-700 text-2xl shadow-xl">
+        Mula Membancuh Bobba! 🧋✨
+      </button>
+    </div>
+
+    <!-- PAGE 3: ACTIVE GAMEPLAY CARD -->
+    <div id="page-game" class="hidden space-y-6">
+      
+      <!-- TOP HUD BOARD -->
+      <div class="bg-white/95 backdrop-blur p-4 rounded-3xl border-4 border-orange-200 shadow-xl space-y-3">
+        <div class="flex justify-between items-center text-sm font-black text-slate-600">
+          <div class="flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-full border border-orange-200">
+            <span>👤 Pemain:</span> <span id="game-player-name" class="text-orange-600">Ali</span>
+          </div>
+          
+          <!-- Live Interactive Scoreboard with wiggle animations -->
+          <div class="flex gap-3">
+            <span class="bg-green-50 border border-green-300 text-green-600 px-3 py-1.5 rounded-full flex items-center gap-1">
+              ✅ <span id="live-correct">0</span>
+            </span>
+            <span class="bg-red-50 border border-red-200 text-red-500 px-3 py-1.5 rounded-full flex items-center gap-1">
+              ❌ <span id="live-wrong">0</span>
+            </span>
+          </div>
+          
+          <!-- Countdown Timer -->
+          <div id="timer-box" class="hidden bg-pink-100 text-pink-700 px-4 py-1.5 rounded-full border-2 border-pink-300 font-mono text-sm animate-pulse">
+            ⏱️ <span id="game-timer">30</span>s
+          </div>
+        </div>
+
+        <!-- Progress Tracking Bar -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-black text-slate-400">
+            <span>Kemajuan Bancuhan Boba</span>
+            <span id="progress-text">Soalan 1 / 10</span>
+          </div>
+          <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden p-1 border border-slate-200 shadow-inner">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 transition-all duration-300 rounded-full" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- Question Grid Indicator Circles -->
+        <div id="progress-circles-container" class="flex flex-wrap gap-1.5 pt-1 justify-center max-h-16 overflow-y-auto">
+          <!-- Dynamically populated circles -->
+        </div>
+      </div>
+
+      <!-- MAIN QUESTION CARD -->
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border-4 border-orange-300 shadow-2xl space-y-6 min-h-[350px] relative overflow-hidden">
+        
+        <!-- Background graphics: cute shop counter shelves -->
+        <div class="absolute inset-x-0 bottom-0 h-4 bg-slate-100 border-t border-slate-200 opacity-20"></div>
+
+        <!-- Tag Kategori -->
+        <div class="absolute -top-1 left-6 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-black px-4 py-2 rounded-b-xl shadow-md">
+          🍦 Menu: <span id="question-category">Nilai Wang</span>
+        </div>
+
+        <!-- Store Visualizer Panel (Coins / Money Rendering) -->
+        <div id="visual-assets-container" class="flex flex-wrap justify-center gap-4 bg-orange-50/60 p-6 rounded-2xl border-4 border-dashed border-orange-200 min-h-[120px] items-center shadow-inner">
+          <!-- Dynamic high-fidelity Malaysian currency SVG output -->
+        </div>
+
+        <!-- Main Question text -->
+        <div class="space-y-2 text-center relative z-10">
+          <h3 id="question-prompt" class="text-xl sm:text-2xl font-black text-slate-800 leading-snug">
+            Kira jumlah wang di atas. Berapakah nilainya?
+          </h3>
+          <p id="sub-instruction" class="text-xs sm:text-sm text-pink-600 font-extrabold hidden animate-pulse bg-pink-50 py-1 px-3 rounded-full inline-block">
+            👉 Klik bahagian bentuk untuk mewarnakannya mengikut pecahan yang diminta!
+          </p>
+        </div>
+
+        <!-- Interactive Fraction Box (Celik Wang Coloring) -->
+        <div id="interactive-fraction-box" class="hidden flex flex-col items-center justify-center p-4 bg-pink-50 rounded-2xl border-4 border-pink-100">
+          <div id="fraction-svg-holder" class="cursor-pointer"></div>
+          
+          <div class="mt-4 flex gap-4 text-xs font-black text-pink-700 bg-white px-4 py-2.5 rounded-2xl shadow border border-pink-200">
+            <div>Diminta: <span id="fraction-requested" class="text-xl text-pink-600 font-black">2/4</span></div>
+            <div class="border-l-2 border-pink-100 pl-4">Diwarnakan: <span id="fraction-colored-count" class="text-xl text-orange-500 font-black">0</span> / <span id="fraction-total-count" class="text-xl text-slate-500 font-black">4</span></div>
+          </div>
+          
+          <button id="submit-fraction-btn" onclick="checkFractionColoring()" class="mt-4 btn-3d bg-pink-500 hover:bg-pink-600 text-white font-black px-8 py-3 rounded-2xl border-pink-700 text-sm">
+            Hantar Rekaan Pecahan 🎨
+          </button>
+        </div>
+
+        <!-- Option selection grid with cycling Duolingo colors -->
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+          <!-- Custom-made high fidelity buttons -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: SCORE BOARD & DETAILED ANALYTICS -->
+    <div id="page-scoreboard" class="hidden space-y-6">
+      
+      <!-- Finish banner card -->
+      <div class="bg-gradient-to-b from-yellow-300 via-orange-300 to-pink-300 p-1.5 rounded-3xl shadow-2xl">
+        <div class="bg-white p-6 sm:p-8 rounded-[20px] text-center space-y-6">
+          
+          <div class="space-y-2">
+            <span class="text-6xl animate-bounce inline-block">🎉</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-800">Pesanan Selesai Dibancuh!</h2>
+            <p class="text-slate-500 font-bold text-sm sm:text-base">Tahniah! Resipi boba anda telah lengkap dihidangkan dengan selamat.</p>
+          </div>
+
+          <!-- Score Ring -->
+          <div class="flex flex-col sm:flex-row justify-center items-center gap-6 bg-slate-50 p-6 rounded-2xl border-2 border-slate-100 max-w-lg mx-auto">
+            <div class="relative w-32 h-32 flex items-center justify-center rounded-full bg-orange-100 border-4 border-orange-400 shadow-inner">
+              <div class="text-center">
+                <span id="final-score-percent" class="text-3xl font-black text-orange-600">100%</span>
+                <div class="text-[10px] text-slate-400 uppercase tracking-widest font-black">Ketepatan</div>
+              </div>
+            </div>
+            
+            <div class="text-left space-y-1.5 text-slate-700">
+              <p class="text-sm font-extrabold">👤 Pemain: <span id="final-player-name" class="font-black text-orange-600">-</span></p>
+              <p class="text-sm font-extrabold">🎯 Skor: <span id="final-score-fraction" class="font-black text-green-500">-</span></p>
+              <p class="text-sm font-extrabold">🔥 Tahap: <span id="final-difficulty" class="font-black text-yellow-600">-</span></p>
+              <p class="text-sm font-extrabold">📅 Tarikh: <span id="final-date" class="font-black text-purple-600">-</span></p>
+            </div>
+          </div>
+
+          <!-- Quick Save to family scores board -->
+          <div class="bg-orange-50 p-5 rounded-3xl border-4 border-orange-100 max-w-md mx-auto space-y-3">
+            <p class="text-xs text-orange-800 font-black flex justify-center items-center gap-1.5">
+              <span>💾</span> Simpan pencapaian ini ke dalam Rekod Keluarga?
+            </p>
+            <div class="flex gap-2 justify-center">
+              <input type="text" id="final-family-code-input" placeholder="Kod Keluarga..." class="px-3 py-2 rounded-xl border-2 border-orange-200 text-sm font-black w-48 text-center uppercase focus:outline-none focus:border-orange-400">
+              <button onclick="saveScoreToFamily()" class="btn-3d bg-orange-500 hover:bg-orange-600 text-white font-black px-4 py-2 border-orange-700 rounded-xl text-xs">
+                Simpan
+              </button>
+            </div>
+            <p id="save-status-msg" class="text-xs text-green-600 font-black hidden">Rekod berjaya disimpan! ✨</p>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button onclick="restartSetup()" class="btn-3d bg-green-500 hover:bg-green-600 text-white font-black py-3 px-6 rounded-2xl border-green-700 text-md flex-1">
+              Jom main lagi! 🧋
+            </button>
+            <button onclick="goHome()" class="btn-3d bg-slate-500 hover:bg-slate-600 text-white font-black py-3 px-6 rounded-2xl border-slate-700 text-md flex-1">
+              Halaman Utama 🏠
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS CHECKLIST -->
+      <div class="bg-white p-6 rounded-3xl border-4 border-slate-200 shadow-xl space-y-4">
+        <h3 class="text-xl font-black text-slate-800 flex items-center gap-2">
+          <span>🧐</span> Analisis Pesanan (Betul & Salah)
+        </h3>
+        
+        <div id="analysis-container" class="space-y-4 divide-y divide-slate-100">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- COPYRIGHT FOOTER -->
+  <footer class="p-4 text-center text-xs font-bold text-slate-400 bg-white/50 border-t border-slate-100 relative z-30">
+    <div>Made by Kinder Klub</div>
+  </footer>
+
+  <!-- CORE GAMEPLAY JAVASCRIPT -->
+  <script>
+    // ----------------------------------------------------
+    // SYSTEM CONSTANTS & CONFIG
+    // ----------------------------------------------------
+    let player = {
+      name: "",
+      familyCode: ""
+    };
+    
+    let config = {
+      categories: [], // Multi select categories
+      difficulty: "medium", // easy, medium, pro
+      quantity: 10, // 10, 25, 50
+      mode: "biasa", // biasa, cabaran
+    };
+
+    let gameState = {
+      currentQuestionIndex: 0,
+      questions: [],
+      score: 0,
+      answersHistory: [], // Format: { questionObj, clickedAnswer, isCorrect }
+      timer: null,
+      timeLeft: 30,
+      soundEnabled: true,
+      fractionColorClicks: [] // Tracking colored sections of interactive custom fraction shape SVGs
+    };
+
+    // Beautiful Duolingo color cycling list for multiple choices
+    const tabColors = [
+      { bg: "bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-900" },
+      { bg: "bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-900" },
+      { bg: "bg-pink-100 hover:bg-pink-200 border-pink-300 text-pink-900" },
+      { bg: "bg-emerald-100 hover:bg-emerald-200 border-emerald-300 text-emerald-900" },
+      { bg: "bg-purple-100 hover:bg-purple-200 border-purple-300 text-purple-900" },
+      { bg: "bg-yellow-100 hover:bg-yellow-200 border-yellow-300 text-yellow-900" }
+    ];
+
+    // Audio Context Synthesis (Web Audio API - No external download needed!)
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSound(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          // Playful happy high ding-dong
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.4);
+        } else if (type === 'wrong') {
+          // Low-pitched retro buzz sound
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, audioCtx.currentTime); 
+          osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.4);
+        }
+      } catch (e) {
+        console.warn("AudioContext playback blocked/failed.", e);
+      }
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      const btn = document.getElementById('sound-toggle');
+      if (gameState.soundEnabled) {
+        btn.innerHTML = "🔊";
+        btn.className = "p-2 bg-yellow-100 hover:bg-yellow-200 rounded-full border-2 border-yellow-400 transition-all text-xl";
+      } else {
+        btn.innerHTML = "🔇";
+        btn.className = "p-2 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-slate-400 transition-all text-xl";
+      }
+    }
+
+    // ----------------------------------------------------
+    // MALAYSIAN CURRENCY SVG GENERATORS (95-100% ACCURATE)
+    // ----------------------------------------------------
+    function getBungaRayaSVG() {
+      return `
+        <!-- High detail Red Hibiscus Flower -->
+        <g transform="scale(0.7)">
+          <path d="M 0 -22 C -12 -38, -28 -28, -17 -11 C -28 2, -16 18, 0 6 C 16 18, 28 2, 17 -11 C 28 -28, 12 -38, 0 -22 Z" fill="#E11D48"/>
+          <!-- Petal details -->
+          <path d="M 0 -22 L 0 6" stroke="#9F1239" stroke-width="1.5" opacity="0.4"/>
+          <path d="M -17 -11 L 17 -11" stroke="#9F1239" stroke-width="1.5" opacity="0.4"/>
+          <!-- Center Stamen yellow ring -->
+          <circle cx="0" cy="-8" r="6" fill="#FBBF24"/>
+          <!-- Pistil stem -->
+          <path d="M 0 -8 L 9 -28" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+          <!-- Red stigmas at tip -->
+          <circle cx="9" cy="-28" r="2" fill="#E11D48"/>
+          <circle cx="12" cy="-27" r="1.5" fill="#E11D48"/>
+          <circle cx="7" cy="-30" r="1.5" fill="#E11D48"/>
+        </g>
+      `;
+    }
+
+    function drawRMNote(value) {
+      let color = "#1D4ED8"; // RM1 Royal Blue
+      let name = "RM 1";
+      if (value === 5) { color = "#059669"; name = "RM 5"; }
+      if (value === 10) { color = "#DC2626"; name = "RM 10"; }
+      if (value === 20) { color = "#EA580C"; name = "RM 20"; }
+      if (value === 50) { color = "#0F766E"; name = "RM 50"; }
+
+      return `
+        <div class="inline-block p-1">
+          <svg class="w-36 h-18 sm:w-44 sm:h-22 drop-shadow-lg hover:scale-110 transition-all cursor-pointer" viewBox="0 0 200 100">
+            <rect width="200" height="100" rx="10" fill="${color}" stroke="#FFF" stroke-width="4"/>
+            <rect x="6" y="6" width="188" height="88" rx="8" fill="none" stroke="#FFF" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.8"/>
+            <!-- Store watermark emblem -->
+            <circle cx="150" cy="50" r="24" fill="#FFF" opacity="0.12"/>
+            <!-- Bank Negara Text -->
+            <text x="100" y="22" font-family="sans-serif" font-weight="900" font-size="7" fill="#FFF" opacity="0.95" text-anchor="middle" letter-spacing="1">BANK NEGARA MALAYSIA</text>
+            <!-- Center Red Hibiscus (Bunga Raya) -->
+            <g transform="translate(100, 62)">
+              ${getBungaRayaSVG()}
+            </g>
+            <!-- Large Left Value Number -->
+            <text x="32" y="80" font-family="Quicksand" font-weight="900" font-size="36" fill="#FFF" text-anchor="middle">${value}</text>
+            <!-- Corner Value -->
+            <text x="175" y="32" font-family="Quicksand" font-weight="900" font-size="16" fill="#FFF" text-anchor="middle">RM${value}</text>
+            <rect x="15" y="15" width="22" height="12" rx="2" fill="#FFF" opacity="0.2"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function drawCoin(value) {
+      let color = "#F59E0B"; // Brass Gold
+      let size = 80;
+      let fontColor = "#451A03";
+      
+      if (value === 5) { color = "#D1D5DB"; size = 65; fontColor = "#1F2937"; }
+      if (value === 10) { color = "#9CA3AF"; size = 72; fontColor = "#1F2937"; }
+      if (value === 20) { color = "#F59E0B"; size = 78; fontColor = "#451A03"; }
+      if (value === 50) { color = "#D97706"; size = 86; fontColor = "#451A03"; }
+
+      return `
+        <div class="inline-block p-1">
+          <svg class="drop-shadow-lg hover:scale-110 transition-all cursor-pointer" width="${size}" height="${size}" viewBox="0 0 100 100">
+            <!-- Outer Ring/Beading pattern -->
+            <circle cx="50" cy="50" r="48" fill="${color}" stroke="#FFF" stroke-width="3"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="${fontColor}" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.7"/>
+            <!-- Bunga Raya centerpiece -->
+            <g transform="translate(50, 42)">
+              ${getBungaRayaSVG()}
+            </g>
+            <!-- Large value digit -->
+            <text x="50" y="82" font-family="Quicksand" font-weight="900" font-size="22" fill="${fontColor}" text-anchor="middle">${value}</text>
+            <text x="50" y="92" font-family="sans-serif" font-weight="bold" font-size="7" fill="${fontColor}" opacity="0.8" text-anchor="middle" letter-spacing="0.5">SEN</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------
+    // MASSIVE COMPREHENSIVE QUESTION DATA BANK (70+ ITEMS)
+    // ----------------------------------------------------
+    const masterQuestionBank = {
+      kenali: [
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah nilai wang kertas berwarna biru yang mempunyai gambar bunga raya ini?",
+          visualType: "rm", value: 1,
+          options: ["RM1", "RM5", "RM10", "RM20"],
+          answer: "RM1",
+          type: "bergambar",
+          explanation: "Wang kertas biru bernilai RM1. Ia adalah nilai terkecil untuk wang kertas Malaysia."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah nilai duit syiling perak kecil ini?",
+          visualType: "coin", value: 10,
+          options: ["5 sen", "10 sen", "20 sen", "50 sen"],
+          answer: "10 sen",
+          type: "bergambar",
+          explanation: "Duit syiling perak bersaiz sederhana ini bernilai 10 sen."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah nilai wang kertas berwarna merah ini?",
+          visualType: "rm", value: 10,
+          options: ["RM1", "RM5", "RM10", "RM50"],
+          answer: "RM10",
+          type: "bergambar",
+          explanation: "Wang kertas berwarna merah terang bernilai RM10."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Duit syiling emas dengan saiz paling besar bernilai...",
+          visualType: "coin", value: 50,
+          options: ["5 sen", "10 sen", "20 sen", "50 sen"],
+          answer: "50 sen",
+          type: "bergambar",
+          explanation: "Duit syiling siri ketiga terbesar ialah 50 sen."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah nilai wang kertas berwarna hijau ini?",
+          visualType: "rm", value: 5,
+          options: ["RM1", "RM5", "RM10", "RM20"],
+          answer: "RM5",
+          type: "bergambar",
+          explanation: "Wang kertas hijau bernilai RM5. Ia diperbuat daripada polimer."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Duit syiling emas dengan saiz sederhana bernilai...",
+          visualType: "coin", value: 20,
+          options: ["5 sen", "10 sen", "20 sen", "50 sen"],
+          answer: "20 sen",
+          type: "bergambar",
+          explanation: "Duit syiling 20 sen berwarna emas dan mempunyai corak destar rupa."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah nilai wang kertas berwarna jingga (oren) ini?",
+          visualType: "rm", value: 20,
+          options: ["RM10", "RM20", "RM50", "RM100"],
+          answer: "RM20",
+          type: "bergambar",
+          explanation: "Wang kertas berwarna oren/jingga bernilai RM20."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Apakah warna utama bagi wang kertas bernilai RM50?",
+          options: ["Biru-Hijau (Cyan)", "Merah", "Ungu", "Kuning"],
+          answer: "Biru-Hijau (Cyan)",
+          type: "ayat",
+          explanation: "Wang kertas RM50 mempunyai kombinasi warna biru-hijau (cyan)."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Bunga Kebangsaan Malaysia yang dicetak pada setiap mata wang kita ialah...",
+          options: ["Bunga Raya", "Bunga Mawar", "Bunga Melur", "Bunga Orkid"],
+          answer: "Bunga Raya",
+          type: "ayat",
+          explanation: "Bunga Raya berwarna merah dicetak pada semua wang Malaysia."
+        },
+        {
+          category: "Kenali Wang",
+          prompt: "Antara berikut, syiling manakah yang paling kecil nilainya?",
+          visualType: "coins_group_kenali",
+          options: ["5 sen", "10 sen", "20 sen", "50 sen"],
+          answer: "5 sen",
+          type: "bergambar",
+          explanation: "Syiling 5 sen mempunyai saiz terkecil dan nilai terendah."
+        }
+      ],
+      nilai: [
+        {
+          category: "Nilai Wang",
+          prompt: "Kira jumlah nilai wang kertas dan syiling di bawah:",
+          visualType: "group", values: { notes: [5, 1], coins: [20, 10] },
+          options: ["RM6.10", "RM6.30", "RM6.50", "RM7.30"],
+          answer: "RM6.30",
+          type: "bergambar",
+          explanation: "RM5 + RM1 = RM6. Kemudian 20 sen + 10 sen = 30 sen. Jumlahnya ialah RM6.30."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Berapakah jumlah tabungan Sufi jika dia mempunyai sekeping RM10 dan dua keping RM5?",
+          options: ["RM15", "RM20", "RM25", "RM30"],
+          answer: "RM20",
+          type: "ayat",
+          explanation: "RM10 + RM5 + RM5 = RM20."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Kira jumlah duit syiling di bawah:",
+          visualType: "group", values: { notes: [], coins: [50, 20, 20, 5] },
+          options: ["85 sen", "90 sen", "95 sen", "RM1.00"],
+          answer: "95 sen",
+          type: "bergambar",
+          explanation: "50 sen + 20 sen + 20 sen + 5 sen = 95 sen."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Kira jumlah wang ini: sekeping RM20 dan sekeping RM5.",
+          options: ["RM25", "RM30", "RM35", "RM40"],
+          answer: "RM25",
+          type: "ayat",
+          explanation: "RM20 + RM5 = RM25."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Berapakah nilai bagi tiga keping wang kertas RM10?",
+          options: ["RM20", "RM30", "RM40", "RM50"],
+          answer: "RM30",
+          type: "ayat",
+          explanation: "3 x RM10 = RM30."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Adik mempunyai sekeping RM5, sekeping RM1 dan dua keping syiling 20 sen. Berapakah jumlah wang adik?",
+          options: ["RM6.20", "RM6.40", "RM6.50", "RM7.40"],
+          answer: "RM6.40",
+          type: "ayat",
+          explanation: "RM5 + RM1 = RM6. 20s + 20s = 40 sen. Jumlah = RM6.40."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Kira jumlah nilai wang kertas ini:",
+          visualType: "group", values: { notes: [10, 5, 1], coins: [] },
+          options: ["RM15", "RM16", "RM17", "RM20"],
+          answer: "RM16",
+          type: "bergambar",
+          explanation: "RM10 + RM5 + RM1 = RM16."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Dua keping syiling 50 sen mempunyai nilai yang sama dengan...",
+          options: ["Sekeping RM1", "Sekeping RM5", "Syiling 20 sen", "Tiada jawapan"],
+          answer: "Sekeping RM1",
+          type: "ayat",
+          explanation: "50 sen + 50 sen = 100 sen (bersamaan dengan RM1)."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Tukarkan 80 sen kepada gabungan syiling siri ketiga:",
+          options: ["Sekeping 50 sen + sekeping 20 sen + sekeping 10 sen", "Tiga keping 20 sen", "Dua keping 50 sen", "Sekeping 50 sen + dua keping 5 sen"],
+          answer: "Sekeping 50 sen + sekeping 20 sen + sekeping 10 sen",
+          type: "ayat",
+          explanation: "50 sen + 20 sen + 10 sen = 80 sen."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Berapakah jumlah bagi sekeping RM50, sekeping RM20 dan sekeping RM5?",
+          options: ["RM70", "RM75", "RM80", "RM85"],
+          answer: "RM75",
+          type: "ayat",
+          explanation: "RM50 + RM20 + RM5 = RM75."
+        },
+        {
+          category: "Nilai Wang",
+          prompt: "Kira jumlah duit syiling di dalam genggaman Boba ini:",
+          visualType: "group", values: { notes: [], coins: [50, 20, 10, 5] },
+          options: ["80 sen", "85 sen", "90 sen", "95 sen"],
+          answer: "85 sen",
+          type: "bergambar",
+          explanation: "50 sen + 20 sen + 10 sen + 5 sen = 85 sen."
+        }
+      ],
+      tambah: [
+        {
+          category: "Tambah Wang",
+          prompt: "RM15 + RM6 = ",
+          options: ["RM20", "RM21", "RM22", "RM25"],
+          answer: "RM21",
+          type: "ayat",
+          explanation: "RM15 + RM6 bersamaan dengan RM21."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "35 sen + 45 sen = ",
+          options: ["70 sen", "75 sen", "80 sen", "85 sen"],
+          answer: "80 sen",
+          type: "ayat",
+          explanation: "35 sen + 45 sen bersamaan dengan 80 sen."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM28 + RM14 = ",
+          options: ["RM32", "RM40", "RM42", "RM44"],
+          answer: "RM42",
+          type: "ayat",
+          explanation: "RM28 + RM14 bersamaan dengan RM42."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM4.20 + RM1.50 = ",
+          options: ["RM5.50", "RM5.70", "RM6.20", "RM6.70"],
+          answer: "RM5.70",
+          type: "ayat",
+          explanation: "RM4.20 + RM1.50 bersamaan dengan RM5.70."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "60 sen + 30 sen = ",
+          options: ["80 sen", "90 sen", "RM1.00", "95 sen"],
+          answer: "90 sen",
+          type: "ayat",
+          explanation: "60 sen + 30 sen bersamaan dengan 90 sen."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM55 + RM8 = ",
+          options: ["RM60", "RM62", "RM63", "RM65"],
+          answer: "RM63",
+          type: "ayat",
+          explanation: "RM55 + RM8 bersamaan dengan RM63."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM7.50 + 50 sen = ",
+          options: ["RM8.00", "RM8.50", "RM9.00", "RM9.50"],
+          answer: "RM8.00",
+          type: "ayat",
+          explanation: "RM7.50 + 50 sen = RM8.00."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM40 + RM30 = ",
+          options: ["RM60", "RM70", "RM80", "RM90"],
+          answer: "RM70",
+          type: "ayat",
+          explanation: "RM40 + RM30 bersamaan dengan RM70."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "15 sen + 15 sen + 10 sen = ",
+          options: ["30 sen", "35 sen", "40 sen", "45 sen"],
+          answer: "40 sen",
+          type: "ayat",
+          explanation: "15 sen + 15 sen + 10 sen bersamaan dengan 40 sen."
+        },
+        {
+          category: "Tambah Wang",
+          prompt: "RM2.10 + RM3.90 = ",
+          options: ["RM5.00", "RM5.90", "RM6.00", "RM6.10"],
+          answer: "RM6.00",
+          type: "ayat",
+          explanation: "RM2.10 + RM3.90 bersamaan dengan RM6.00."
+        }
+      ],
+      tolak: [
+        {
+          category: "Tolak Wang",
+          prompt: "RM20 - RM7 = ",
+          options: ["RM12", "RM13", "RM14", "RM15"],
+          answer: "RM13",
+          type: "ayat",
+          explanation: "RM20 - RM7 bersamaan dengan RM13."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "85 sen - 35 sen = ",
+          options: ["40 sen", "45 sen", "50 sen", "55 sen"],
+          answer: "50 sen",
+          type: "ayat",
+          explanation: "85 sen ditolak 35 sen bersamaan dengan 50 sen."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM50 - RM12 = ",
+          options: ["RM35", "RM38", "RM40", "RM42"],
+          answer: "RM38",
+          type: "ayat",
+          explanation: "RM50 ditolak RM12 bersamaan dengan RM38."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM10 - RM3.50 = ",
+          options: ["RM6.00", "RM6.50", "RM7.00", "RM7.50"],
+          answer: "RM6.50",
+          type: "ayat",
+          explanation: "RM10 - RM3.50 bersamaan dengan RM6.50."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "90 sen - 40 sen = ",
+          options: ["40 sen", "45 sen", "50 sen", "60 sen"],
+          answer: "50 sen",
+          type: "ayat",
+          explanation: "90 sen - 40 sen bersamaan dengan 50 sen."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM35 - RM19 = ",
+          options: ["RM14", "RM15", "RM16", "RM17"],
+          answer: "RM16",
+          type: "ayat",
+          explanation: "RM35 - RM19 bersamaan dengan RM16."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM15 - RM4.50 = ",
+          options: ["RM10.00", "RM10.50", "RM11.00", "RM11.50"],
+          answer: "RM10.50",
+          type: "ayat",
+          explanation: "RM15 ditolak RM4.50 bersamaan dengan RM10.50."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "50 sen - 15 sen = ",
+          options: ["30 sen", "35 sen", "40 sen", "45 sen"],
+          answer: "35 sen",
+          type: "ayat",
+          explanation: "50 sen ditolak 15 sen bersamaan dengan 35 sen."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM100 - RM65 = ",
+          options: ["RM25", "RM30", "RM35", "RM45"],
+          answer: "RM35",
+          type: "ayat",
+          explanation: "RM100 - RM65 bersamaan dengan RM35."
+        },
+        {
+          category: "Tolak Wang",
+          prompt: "RM8 - RM2.40 = ",
+          options: ["RM5.40", "RM5.60", "RM6.40", "RM6.60"],
+          answer: "RM5.60",
+          type: "ayat",
+          explanation: "RM8 - RM2.40 bersamaan dengan RM5.60."
+        }
+      ],
+      darab: [
+        {
+          category: "Darab Wang",
+          prompt: "RM3 x 4 = ",
+          options: ["RM10", "RM12", "RM14", "RM15"],
+          answer: "RM12",
+          type: "ayat",
+          explanation: "3 x 4 = 12. Maka RM3 didarab 4 bersamaan dengan RM12."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "10 sen x 8 = ",
+          options: ["60 sen", "70 sen", "80 sen", "90 sen"],
+          answer: "80 sen",
+          type: "ayat",
+          explanation: "10 sen didarab 8 bersamaan dengan 80 sen."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "RM5 x 5 = ",
+          options: ["RM20", "RM25", "RM30", "RM35"],
+          answer: "RM25",
+          type: "ayat",
+          explanation: "5 x 5 = 25. Maka RM5 didarab 5 bersamaan dengan RM25."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "RM10 x 3 = ",
+          options: ["RM20", "RM30", "RM40", "RM50"],
+          answer: "RM30",
+          type: "ayat",
+          explanation: "RM10 didarab 3 bersamaan dengan RM30."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "5 sen x 6 = ",
+          options: ["25 sen", "30 sen", "35 sen", "40 sen"],
+          answer: "30 sen",
+          type: "ayat",
+          explanation: "5 sen didarab 6 bersamaan dengan 30 sen."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "RM2 x 9 = ",
+          options: ["RM16", "RM18", "RM20", "RM22"],
+          answer: "RM18",
+          type: "ayat",
+          explanation: "RM2 didarab 9 bersamaan dengan RM18."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "RM4 x 3 = ",
+          options: ["RM10", "RM12", "RM14", "RM16"],
+          answer: "RM12",
+          type: "ayat",
+          explanation: "RM4 didarab 3 bersamaan dengan RM12."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "20 sen x 4 = ",
+          options: ["60 sen", "80 sen", "90 sen", "RM1.00"],
+          answer: "80 sen",
+          type: "ayat",
+          explanation: "20 sen didarab 4 bersamaan dengan 80 sen."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "RM6 x 2 = ",
+          options: ["RM10", "RM12", "RM14", "RM16"],
+          answer: "RM12",
+          type: "ayat",
+          explanation: "RM6 didarab 2 bersamaan dengan RM12."
+        },
+        {
+          category: "Darab Wang",
+          prompt: "50 sen x 2 = ",
+          options: ["80 sen", "90 sen", "RM1.00", "RM2.00"],
+          answer: "RM1.00",
+          type: "ayat",
+          explanation: "50 sen didarab 2 bersamaan dengan 100 sen atau RM1.00."
+        }
+      ],
+      bahagi: [
+        {
+          category: "Bahagi Wang",
+          prompt: "RM16 ÷ 2 = ",
+          options: ["RM6", "RM7", "RM8", "RM9"],
+          answer: "RM8",
+          type: "ayat",
+          explanation: "RM16 dibahagi 2 bersamaan dengan RM8."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "90 sen ÷ 3 = ",
+          options: ["20 sen", "30 sen", "40 sen", "50 sen"],
+          answer: "30 sen",
+          type: "ayat",
+          explanation: "90 sen dibahagi kepada 3 bersamaan dengan 30 sen."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "RM25 ÷ 5 = ",
+          options: ["RM3", "RM4", "RM5", "RM6"],
+          answer: "RM5",
+          type: "ayat",
+          explanation: "RM25 dibahagi 5 bersamaan dengan RM5."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "RM18 ÷ 3 = ",
+          options: ["RM5", "RM6", "RM7", "RM8"],
+          answer: "RM6",
+          type: "ayat",
+          explanation: "RM18 didarab 3 bersamaan dengan RM6."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "80 sen ÷ 4 = ",
+          options: ["10 sen", "20 sen", "30 sen", "40 sen"],
+          answer: "20 sen",
+          type: "ayat",
+          explanation: "80 sen dibahagi kepada 4 bahagian bersamaan dengan 20 sen."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "RM40 ÷ 10 = ",
+          options: ["RM2", "RM3", "RM4", "RM5"],
+          answer: "RM4",
+          type: "ayat",
+          explanation: "RM40 dibahagi 10 bersamaan dengan RM4."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "RM14 ÷ 2 = ",
+          options: ["RM5", "RM6", "RM7", "RM8"],
+          answer: "RM7",
+          type: "ayat",
+          explanation: "RM14 dibahagi 2 bersamaan dengan RM7."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "60 sen ÷ 2 = ",
+          options: ["20 sen", "30 sen", "40 sen", "50 sen"],
+          answer: "30 sen",
+          type: "ayat",
+          explanation: "60 sen dibahagi 2 bersamaan dengan 30 sen."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "RM32 ÷ 4 = ",
+          options: ["RM6", "RM7", "RM8", "RM9"],
+          answer: "RM8",
+          type: "ayat",
+          explanation: "RM32 dibahagi 4 bersamaan dengan RM8."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "100 sen ÷ 5 = ",
+          options: ["10 sen", "20 sen", "30 sen", "40 sen"],
+          answer: "20 sen",
+          type: "ayat",
+          explanation: "100 sen dibahagi kepada 5 kumpulan bersamaan dengan 20 sen."
+        },
+        {
+          category: "Bahagi Wang",
+          prompt: "Boba berkongsi RM12 sama rata with 2 orang adiknya. Berapakah wang yang diterima oleh setiap orang?",
+          options: ["RM3", "RM4", "RM5", "RM6"],
+          answer: "RM4",
+          type: "masalah",
+          explanation: "Boba + 2 orang adik = 3 orang. RM12 dibahagi 3 orang = RM4 setiap seorang."
+        }
+      ],
+      celik: [
+        {
+          category: "Celik Wang",
+          prompt: "Boba menderma 1/2 daripada rekaan biskut bulat boba ini. Warnakan bahagian yang diminta!",
+          visualType: "fraction",
+          shape: "circle_half",
+          requestedFraction: "1/2",
+          answer: "1/2",
+          type: "pecahan_mewarna",
+          explanation: "Satu daripada dua bahagian diwarnakan mewakili pecahan 1/2."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Bantu adik mewarnakan 3/4 daripada rekaan biskut boba empat segi ini:",
+          visualType: "fraction",
+          shape: "square_four",
+          requestedFraction: "3/4",
+          answer: "3/4",
+          type: "pecahan_mewarna",
+          explanation: "Tiga daripada empat bahagian diwarnakan mewakili pecahan 3/4."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Warnakan 2/3 daripada bintang hiasan kedai boba ini:",
+          visualType: "fraction",
+          shape: "hexagon_three",
+          requestedFraction: "2/3",
+          answer: "2/3",
+          type: "pecahan_mewarna",
+          explanation: "Dua daripada tiga bahagian diwarnakan mewakili pecahan 2/3."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Boba ingin menderma 5/6 daripada bahagian bintang tabungan ini. Tolong warnakan!",
+          visualType: "fraction",
+          shape: "star_six",
+          requestedFraction: "5/6",
+          answer: "5/6",
+          type: "pecahan_mewarna",
+          explanation: "Lima daripada enam bahagian diwarnakan mewakili pecahan 5/6."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Tolong warnakan 1/3 daripada bentuk biskut segi tiga ini:",
+          visualType: "fraction",
+          shape: "triangle_three",
+          requestedFraction: "1/3",
+          answer: "1/3",
+          type: "pecahan_mewarna",
+          explanation: "Satu daripada tiga bahagian diwarnakan mewakili pecahan 1/3."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Apakah tujuan utama kita menabung wang di dalam tabung?",
+          options: ["Membeli barang mewah", "Untuk kegunaan masa hadapan", "Membuang wang berlebihan", "Menunjuk-nunjuk kepada kawan"],
+          answer: "Untuk kegunaan masa hadapan",
+          type: "ayat",
+          explanation: "Menabung membantu kita bersedia untuk sebarang keperluan pada masa hadapan."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Antara barangan berikut, yang manakah merupakan KEPERLUAN asas berbanding kehendak?",
+          options: ["Makanan berkhasiat", "Mainan robot mahal", "Gula-gula", "Kasut berlampu warna-warni"],
+          answer: "Makanan berkhasiat",
+          type: "ayat",
+          explanation: "Makanan berkhasiat adalah keperluan asas untuk terus hidup dengan sihat."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Jika kita mendapat hadiah wang tunai sempena hari lahir, tindakan yang paling bijak ialah...",
+          options: ["Membelanjakan semua sekali gus", "Menyimpan sebahagian besar di dalam bank", "Membiarkan wang hilang", "Membeli gula-gula sahaja"],
+          answer: "Menyimpan sebahagian besar di dalam bank",
+          type: "ayat",
+          explanation: "Menyimpan wang hadiah di dalam bank adalah langkah bijak untuk kegunaan masa hadapan."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Boba ingin menderma. Di manakah saluran terbaik untuk menderma sebahagian wang tabungannya?",
+          options: ["Kedai mainan", "Tabung kebajikan anak yatim", "Tepi jalan tanpa pengawasan", "Membeli boba berlebihan"],
+          answer: "Tabung kebajikan anak yatim",
+          type: "ayat",
+          explanation: "Menderma ke tabung kebajikan anak yatim dapat membantu mereka yang memerlukan."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Apakah maksud simpanan?",
+          options: ["Wang yang dibelanjakan untuk hobi", "Wang yang disimpan dan tidak dibelanjakan", "Hutang yang belum dibayar", "Wang palsu di dalam kotak"],
+          answer: "Wang yang disimpan dan tidak dibelanjakan",
+          type: "ayat",
+          explanation: "Simpanan merujuk kepada wang lebihan yang disimpan dengan selamat tanpa dibelanjakan."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Boba menderma 3/4 daripada rekaan biskut boba ini ke rumah anak yatim. Sila warnakan rekaan di bawah!",
+          visualType: "fraction",
+          shape: "circle",
+          requestedFraction: "3/4",
+          answer: "3/4",
+          type: "pecahan_mewarna",
+          explanation: "Mewarnakan 3 bahagian daripada keseluruhan 4 bahagian membentuk pecahan 3/4."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Boba ingin menderma 2/4 (dua perempat) daripada cawan Bobba ini kepada rumah kebajikan. Sila warnakan rekaan ini!",
+          visualType: "fraction",
+          shape: "circle",
+          requestedFraction: "2/4",
+          answer: "2/4",
+          type: "pecahan_mewarna",
+          explanation: "Dua perempat bermaksud 2 daripada 4 bahagian yang sama rata diwarnakan."
+        },
+        {
+          category: "Celik Wang",
+          prompt: "Warnakan 3/6 (tiga perenam) daripada bahagian bintang tabungan Boba di bawah:",
+          visualType: "fraction",
+          shape: "star_six",
+          requestedFraction: "3/6",
+          answer: "3/6",
+          type: "pecahan_mewarna",
+          explanation: "Mewarnakan 3 daripada 6 bahagian mewakili pecahan 3/6."
+        }
+      ]
+    };
+
+    // ----------------------------------------------------
+    // SHUFFLE & GET UNIQUE NON-REPEATING LIST
+    // ----------------------------------------------------
+    function generateQuestionBank() {
+      let questionsList = [];
+      const selectedCats = config.categories.length > 0 ? config.categories : ["kenali", "nilai", "tambah", "tolak", "darab", "bahagi", "celik"];
+
+      // Collect all questions from chosen categories
+      selectedCats.forEach(cat => {
+        if (masterQuestionBank[cat]) {
+          questionsList = questionsList.concat(masterQuestionBank[cat]);
+        }
+      });
+
+      // Just in case, if the pool is too small, fallback by combining everything
+      if (questionsList.length < config.quantity) {
+        Object.keys(masterQuestionBank).forEach(cat => {
+          masterQuestionBank[cat].forEach(q => {
+            if (!questionsList.includes(q)) {
+              questionsList.push(q);
+            }
+          });
+        });
+      }
+
+      // Shuffle order
+      const shuffled = shuffleArray(JSON.parse(JSON.stringify(questionsList)));
+      
+      // Slice exactly the requested quantity
+      return shuffled.slice(0, config.quantity);
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // ----------------------------------------------------
+    // NAVIGATION & INTERFACE FLOW
+    // ----------------------------------------------------
+    window.onload = function() {
+      // Local storage restore for seamless user family score traces
+      const savedFamily = localStorage.getItem("last_family_code");
+      if (savedFamily) {
+        document.getElementById("family-code").value = savedFamily;
+        document.getElementById("final-family-code-input").value = savedFamily;
+        searchFamilyScores();
+      }
+    };
+
+    function goToSetup() {
+      const nameInput = document.getElementById("player-name").value.trim();
+      if (!nameInput) {
+        alertCustom("Alamak! Sila isi nama anda terlebih dahulu untuk melapor masuk kaunter boba! 🧋");
+        return;
+      }
+      player.name = nameInput;
+      
+      const famCode = document.getElementById("family-code").value.trim().toUpperCase();
+      player.familyCode = famCode;
+      if (famCode) {
+        localStorage.setItem("last_family_code", famCode);
+      }
+
+      // Hide start page, show game setup options
+      document.getElementById("page-start").classList.add("hidden");
+      document.getElementById("page-setup").classList.remove("hidden");
+      document.getElementById("global-back-btn").classList.remove("hidden");
+      
+      // Default state activation
+      setDifficulty("medium");
+      setQuantity(10);
+      setMode("biasa");
+    }
+
+    function toggleCategory(catId) {
+      const btn = document.getElementById(`cat-${catId}`);
+      if (config.categories.includes(catId)) {
+        config.categories = config.categories.filter(c => c !== catId);
+        btn.classList.remove("border-orange-500", "bg-orange-50", "ring-4", "ring-orange-200");
+        btn.classList.add("border-slate-200", "bg-white");
+      } else {
+        config.categories.push(catId);
+        btn.classList.remove("border-slate-200", "bg-white");
+        btn.classList.add("border-orange-500", "bg-orange-50", "ring-4", "ring-orange-200");
+      }
+    }
+
+    // Difficulty settings
+    function setDifficulty(diff) {
+      config.difficulty = diff;
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        btn.classList.remove("border-yellow-500", "bg-yellow-50/80", "ring-4", "ring-yellow-200");
+      });
+      const activeBtn = document.getElementById(`diff-${diff}`);
+      activeBtn.classList.add("border-yellow-500", "bg-yellow-50/80", "ring-4", "ring-yellow-200");
+    }
+
+    // Question quantity selection
+    function setQuantity(qty) {
+      config.quantity = qty;
+      document.querySelectorAll(".qty-btn").forEach(btn => {
+        btn.classList.remove("border-pink-500", "bg-pink-50/80", "ring-4", "ring-pink-200");
+      });
+      const activeBtn = document.getElementById(`qty-${qty}`);
+      activeBtn.classList.add("border-pink-500", "bg-pink-50/80", "ring-4", "ring-pink-200");
+    }
+
+    // Play Mode selection
+    function setMode(mode) {
+      config.mode = mode;
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.remove("border-purple-500", "bg-purple-50/80", "ring-4", "ring-purple-200");
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      activeBtn.classList.add("border-purple-500", "bg-purple-50/80", "ring-4", "ring-purple-200");
+    }
+
+    // ----------------------------------------------------
+    // GAME ENGINE & ACTIVE PLAYTIME
+    // ----------------------------------------------------
+    function startGame() {
+      gameState.questions = generateQuestionBank();
+      gameState.currentQuestionIndex = 0;
+      gameState.score = 0;
+      gameState.answersHistory = [];
+      
+      document.getElementById("page-setup").classList.add("hidden");
+      document.getElementById("page-game").classList.remove("hidden");
+      
+      document.getElementById("game-player-name").innerText = player.name;
+      document.getElementById("live-correct").innerText = "0";
+      document.getElementById("live-wrong").innerText = "0";
+
+      buildProgressCircles();
+      showQuestion();
+    }
+
+    function buildProgressCircles() {
+      const container = document.getElementById("progress-circles-container");
+      container.innerHTML = "";
+      for (let i = 0; i < gameState.questions.length; i++) {
+        const circle = document.createElement("div");
+        circle.id = `prog-circle-${i}`;
+        circle.className = "w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold text-[10px] text-slate-500 border border-slate-300 transition-all";
+        circle.innerText = i + 1;
+        container.appendChild(circle);
+      }
+    }
+
+    function showQuestion() {
+      clearInterval(gameState.timer);
+      const q = gameState.questions[gameState.currentQuestionIndex];
+      
+      document.getElementById("question-category").innerText = q.category;
+      document.getElementById("question-prompt").innerText = q.prompt;
+      
+      document.getElementById("progress-text").innerText = `Pesanan ${gameState.currentQuestionIndex + 1} / ${gameState.questions.length}`;
+      const percent = ((gameState.currentQuestionIndex + 1) / gameState.questions.length) * 100;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+
+      const visualContainer = document.getElementById("visual-assets-container");
+      visualContainer.innerHTML = "";
+      visualContainer.classList.remove("hidden");
+
+      document.getElementById("interactive-fraction-box").classList.add("hidden");
+      document.getElementById("options-container").classList.remove("hidden");
+      document.getElementById("sub-instruction").classList.add("hidden");
+
+      if (q.type === "pecahan_mewarna") {
+        visualContainer.classList.add("hidden");
+        document.getElementById("options-container").classList.add("hidden");
+        document.getElementById("interactive-fraction-box").classList.remove("hidden");
+        document.getElementById("sub-instruction").classList.remove("hidden");
+        setupFractionColoring(q);
+      } else if (q.visualType === "rm") {
+        visualContainer.innerHTML = drawRMNote(q.value);
+      } else if (q.visualType === "coin") {
+        visualContainer.innerHTML = drawCoin(q.value);
+      } else if (q.visualType === "group") {
+        let content = "";
+        q.values.notes.forEach(v => content += drawRMNote(v));
+        q.values.coins.forEach(v => content += drawCoin(v));
+        visualContainer.innerHTML = content;
+      } else if (q.visualType === "coins_group_kenali") {
+        visualContainer.innerHTML = drawCoin(5) + drawCoin(10) + drawCoin(20) + drawCoin(50);
+      } else {
+        // Updated instruction label: "Bantu boba selesaikan masalah ini."
+        visualContainer.innerHTML = `
+          <div class="flex flex-col items-center gap-2 p-2">
+            <span class="text-3xl animate-bounce">🥤✨</span>
+            <span class="text-xs text-orange-700 font-extrabold text-center">Bantu boba selesaikan masalah ini!</span>
+          </div>
+        `;
+      }
+
+      // Generate colorful options
+      const optionsBox = document.getElementById("options-container");
+      optionsBox.innerHTML = "";
+      
+      if (q.type !== "pecahan_mewarna") {
+        q.options.forEach((opt, idx) => {
+          const colorObj = tabColors[idx % tabColors.length];
+          const btn = document.createElement("button");
+          btn.className = `btn-3d w-full p-4 rounded-2xl border-b-4 font-black text-left text-lg flex items-center justify-between transition-all ${colorObj.bg}`;
+          btn.innerHTML = `
+            <span>${opt}</span>
+            <span class="text-xs bg-white/60 px-3 py-1 rounded-xl">Pilihan ${idx + 1}</span>
+          `;
+          btn.onclick = () => submitAnswer(opt);
+          optionsBox.appendChild(btn);
+        });
+      }
+
+      // Challenge mode Timer settings
+      if (config.mode === "cabaran") {
+        document.getElementById("timer-box").classList.remove("hidden");
+        gameState.timeLeft = config.difficulty === "pro" ? 20 : 30;
+        document.getElementById("game-timer").innerText = gameState.timeLeft;
+        
+        gameState.timer = setInterval(() => {
+          gameState.timeLeft--;
+          document.getElementById("game-timer").innerText = gameState.timeLeft;
+          if (gameState.timeLeft <= 0) {
+            clearInterval(gameState.timer);
+            submitAnswer("__TIME_UP__");
+          }
+        }, 1000);
+      } else {
+        document.getElementById("timer-box").classList.add("hidden");
+      }
+    }
+
+    // ----------------------------------------------------
+    // FRACTION MEWARNA LOGIC
+    // ----------------------------------------------------
+    function setupFractionColoring(q) {
+      const requested = q.requestedFraction; 
+      const totalParts = parseInt(requested.split("/")[1]);
+      gameState.fractionColorClicks = new Array(totalParts).fill(false);
+
+      document.getElementById("fraction-requested").innerText = requested;
+      document.getElementById("fraction-total-count").innerText = totalParts;
+      document.getElementById("fraction-colored-count").innerText = "0";
+
+      const svgHolder = document.getElementById("fraction-svg-holder");
+      svgHolder.innerHTML = "";
+
+      let svgMarkup = "";
+      if (q.shape === "circle_half") {
+        // Half Circle
+        svgMarkup = `
+          <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+            <path id="part-0" onclick="clickFractionPart(0)" d="M50,50 L50,10 A40,40 0 0,1 50,90 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <path id="part-1" onclick="clickFractionPart(1)" d="M50,50 L50,90 A40,40 0 0,1 50,10 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <circle cx="50" cy="50" r="5" fill="#FFF"/>
+          </svg>
+        `;
+      } else if (q.shape === "circle") {
+        // Circle split into 4 equal quadrants
+        svgMarkup = `
+          <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+            <path id="part-0" onclick="clickFractionPart(0)" d="M50,50 L50,10 A40,40 0 0,1 90,50 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <path id="part-1" onclick="clickFractionPart(1)" d="M50,50 L90,50 A40,40 0 0,1 50,90 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <path id="part-2" onclick="clickFractionPart(2)" d="M50,50 L50,90 A40,40 0 0,1 10,50 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <path id="part-3" onclick="clickFractionPart(3)" d="M50,50 L10,50 A40,40 0 0,1 50,10 Z" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <circle cx="50" cy="50" r="6" fill="#FFF"/>
+          </svg>
+        `;
+      } else if (q.shape === "square_four") {
+        // Grid square (2x2)
+        svgMarkup = `
+          <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+            <rect id="part-0" onclick="clickFractionPart(0)" x="10" y="10" width="38" height="38" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <rect id="part-1" onclick="clickFractionPart(1)" x="52" y="10" width="38" height="38" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <rect id="part-2" onclick="clickFractionPart(2)" x="10" y="52" width="38" height="38" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <rect id="part-3" onclick="clickFractionPart(3)" x="52" y="52" width="38" height="38" fill="#E2E8F0" stroke="#FFF" stroke-width="2.5" class="transition-all hover:opacity-85 cursor-pointer"/>
+          </svg>
+        `;
+      } else if (q.shape === "hexagon_three") {
+        // Hexagon split into 3 columns
+        svgMarkup = `
+          <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+            <polygon id="part-0" onclick="clickFractionPart(0)" points="20,15 50,15 50,85 20,85" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-1" onclick="clickFractionPart(1)" points="50,15 80,15 80,85 50,85" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-2" onclick="clickFractionPart(2)" points="80,15 95,50 80,85 20,85 5,50 20,15" fill="none" stroke="#FFF" stroke-width="2.5" class="pointer-events-none"/>
+          </svg>
+        `;
+      } else if (q.shape === "star_six") {
+        // Six slice visual split
+        svgMarkup = `
+          <svg width="190" height="190" viewBox="0 0 100 100" class="mx-auto">
+            <polygon id="part-0" onclick="clickFractionPart(0)" points="50,50 50,10 84,30" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-1" onclick="clickFractionPart(1)" points="50,50 84,30 84,70" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-2" onclick="clickFractionPart(2)" points="50,50 84,70 50,90" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-3" onclick="clickFractionPart(3)" points="50,50 50,90 16,70" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-4" onclick="clickFractionPart(4)" points="50,50 16,70 16,30" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-5" onclick="clickFractionPart(5)" points="50,50 16,30 50,10" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <circle cx="50" cy="50" r="5" fill="#FFF"/>
+          </svg>
+        `;
+      } else if (q.shape === "triangle_three") {
+        // Triangle split into 3 segments from center
+        svgMarkup = `
+          <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+            <polygon id="part-0" onclick="clickFractionPart(0)" points="50,50 50,10 90,80" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-1" onclick="clickFractionPart(1)" points="50,50 90,80 10,80" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <polygon id="part-2" onclick="clickFractionPart(2)" points="50,50 10,80 50,10" fill="#E2E8F0" stroke="#FFF" stroke-width="2" class="transition-all hover:opacity-85 cursor-pointer"/>
+            <circle cx="50" cy="50" r="5" fill="#FFF"/>
+          </svg>
+        `;
+      }
+      svgHolder.innerHTML = svgMarkup;
+    }
+
+    // Handle fractional click trigger
+    function clickFractionPart(idx) {
+      gameState.fractionColorClicks[idx] = !gameState.fractionColorClicks[idx];
+      const partElement = document.getElementById(`part-${idx}`);
+      
+      // Beautiful shiny pink boba drink filling shade
+      if (gameState.fractionColorClicks[idx]) {
+        partElement.setAttribute("fill", "#FF8EA2");
+      } else {
+        partElement.setAttribute("fill", "#E2E8F0");
+      }
+
+      const count = gameState.fractionColorClicks.filter(c => c).length;
+      document.getElementById("fraction-colored-count").innerText = count;
+    }
+
+    // Verify user colored fraction output
+    function checkFractionColoring() {
+      const q = gameState.questions[gameState.currentQuestionIndex];
+      const requested = q.requestedFraction;
+      const targetCount = parseInt(requested.split("/")[0]);
+      
+      const countColored = gameState.fractionColorClicks.filter(c => c).length;
+      const optStr = `${countColored}/${gameState.fractionColorClicks.length}`;
+
+      if (countColored === targetCount) {
+        submitAnswer(optStr, true);
+      } else {
+        submitAnswer(optStr, false);
+      }
+    }
+
+    // ----------------------------------------------------
+    // SUBMISSION HANDLING (Updated with custom feedback)
+    // ----------------------------------------------------
+    function submitAnswer(chosen, isInteractiveCorrect = null) {
+      clearInterval(gameState.timer);
+      const q = gameState.questions[gameState.currentQuestionIndex];
+      
+      let isCorrect = false;
+      if (q.type === "pecahan_mewarna") {
+        isCorrect = isInteractiveCorrect;
+      } else {
+        isCorrect = (chosen === q.answer);
+      }
+
+      gameState.answersHistory.push({
+        questionObj: q,
+        clickedAnswer: chosen === "__TIME_UP__" ? "Masa Tamat ⏰" : chosen,
+        isCorrect: isCorrect
+      });
+
+      // Update question indicator circles
+      const circle = document.getElementById(`prog-circle-${gameState.currentQuestionIndex}`);
+      if (circle) {
+        if (isCorrect) {
+          circle.className = "w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center font-bold text-[10px] border border-green-600 scale-110";
+          circle.innerText = "✓";
+        } else {
+          circle.className = "w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center font-bold text-[10px] border border-red-600 scale-110";
+          circle.innerText = "✗";
+        }
+      }
+
+      // Visual modal pops and Sound Triggers
+      if (isCorrect) {
+        gameState.score++;
+        playSound('correct');
+        // Updated to remove "Resipi"
+        showFloatingFeedback("Tepat Sekali! Anda Hebat! 🎉", "text-green-700 bg-green-50 border-green-300");
+      } else {
+        playSound('wrong');
+        // Updated to delete "Boba tolong betulkan."
+        showFloatingFeedback("Oh tidak! 🧋", "text-red-700 bg-red-50 border-red-300");
+      }
+
+      // Update Top HUD
+      document.getElementById("live-correct").innerText = gameState.score;
+      document.getElementById("live-wrong").innerText = gameState.answersHistory.length - gameState.score;
+
+      // Settle and move forward
+      setTimeout(() => {
+        gameState.currentQuestionIndex++;
+        if (gameState.currentQuestionIndex < gameState.questions.length) {
+          showQuestion();
+        } else {
+          endGame();
+        }
+      }, 1600);
+    }
+
+    function showFloatingFeedback(msg, cssClasses) {
+      const modal = document.createElement("div");
+      modal.className = `fixed bottom-12 left-1/2 transform -translate-x-1/2 px-6 py-4 rounded-3xl border-4 shadow-2xl font-black text-center z-50 animate-bounce text-sm sm:text-base ${cssClasses}`;
+      modal.innerText = msg;
+      document.body.appendChild(modal);
+      setTimeout(() => modal.remove(), 1500);
+    }
+
+    // ----------------------------------------------------
+    // END GAME & DETAILED STATS
+    // ----------------------------------------------------
+    function endGame() {
+      document.getElementById("page-game").classList.add("hidden");
+      document.getElementById("page-scoreboard").classList.remove("hidden");
+      document.getElementById("global-back-btn").classList.add("hidden");
+
+      document.getElementById("final-player-name").innerText = player.name;
+      document.getElementById("final-score-fraction").innerText = `${gameState.score} / ${gameState.questions.length}`;
+      
+      const percent = Math.round((gameState.score / gameState.questions.length) * 100);
+      document.getElementById("final-score-percent").innerText = `${percent}%`;
+      
+      let levelText = "Sederhana";
+      if (config.difficulty === "easy") levelText = "Mudah";
+      if (config.difficulty === "pro") levelText = "Pro";
+      document.getElementById("final-difficulty").innerText = levelText;
+
+      const dateObj = new Date();
+      const formattedDate = `${dateObj.getDate()}/${dateObj.getMonth()+1}/${dateObj.getFullYear()}`;
+      document.getElementById("final-date").innerText = formattedDate;
+
+      // Print deep checkup list
+      const analysisBox = document.getElementById("analysis-container");
+      analysisBox.innerHTML = "";
+
+      gameState.answersHistory.forEach((hist, idx) => {
+        const item = document.createElement("div");
+        item.className = "py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2";
+        
+        const isCorrect = hist.isCorrect;
+        const correctBadge = isCorrect 
+          ? `<span class="bg-green-100 text-green-700 text-xs font-black px-3 py-1 rounded-full border border-green-300">Betul ✓</span>`
+          : `<span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1 rounded-full border border-red-300">Salah ✗</span>`;
+
+        let actionCorrectionMarkup = "";
+        if (!isCorrect) {
+          let solutionText = hist.questionObj.answer;
+          if (hist.questionObj.type === "pecahan_mewarna") {
+            solutionText = `${hist.questionObj.requestedFraction} bahagian diwarnakan`;
+          }
+          actionCorrectionMarkup = `
+            <div class="mt-1 text-xs font-extrabold text-slate-500">
+              💡 <span class="text-green-600">Jawapan Sebenar:</span> ${solutionText}
+            </div>
+          `;
+        }
+
+        item.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center font-black text-xs text-slate-500">${idx + 1}</span>
+              <p class="font-black text-slate-800 text-sm sm:text-base">${hist.questionObj.prompt}</p>
+            </div>
+            <div class="pl-8">
+              <div class="text-xs text-slate-400 font-bold">Kategori: ${hist.questionObj.category}</div>
+              <div class="text-xs text-slate-500 font-bold">Pilihan anda: <span class="text-orange-500">${hist.clickedAnswer}</span></div>
+              ${actionCorrectionMarkup}
+              <div class="text-xs text-purple-700 font-extrabold mt-1.5 bg-purple-50 p-2.5 rounded-2xl border border-purple-100">
+                📚 Penjelasan: ${hist.questionObj.explanation || 'Jawapan telah disemak secara digital.'}
+              </div>
+            </div>
+          </div>
+          <div class="pl-8 sm:pl-0">
+            ${correctBadge}
+          </div>
+        `;
+        analysisBox.appendChild(item);
+      });
+
+      if (player.familyCode) {
+        document.getElementById("final-family-code-input").value = player.familyCode;
+      }
+    }
+
+    // ----------------------------------------------------
+    // FAMILY DATABASE STORAGE (LOCALSTORAGE)
+    // ----------------------------------------------------
+    function saveScoreToFamily() {
+      const famCodeInput = document.getElementById("final-family-code-input").value.trim().toUpperCase();
+      if (!famCodeInput) {
+        alertCustom("Sila masukkan Kod Keluarga terlebih dahulu!");
+        return;
+      }
+
+      const dateObj = new Date();
+      const formattedDate = `${dateObj.getDate()}/${dateObj.getMonth()+1} - ${dateObj.getHours()}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+
+      let catLabel = config.categories.join(", ");
+      if (!catLabel) catLabel = "Semua";
+
+      const newRecord = {
+        name: player.name,
+        scoreFraction: `${gameState.score}/${gameState.questions.length}`,
+        percentage: `${Math.round((gameState.score / gameState.questions.length) * 100)}%`,
+        category: catLabel,
+        difficulty: config.difficulty,
+        date: formattedDate,
+        familyCode: famCodeInput
+      };
+
+      let localScores = [];
+      const saved = localStorage.getItem("bobba_math_scores");
+      if (saved) {
+        localScores = JSON.parse(saved);
+      }
+
+      localScores.push(newRecord);
+      localStorage.setItem("bobba_math_scores", JSON.stringify(localScores));
+      localStorage.setItem("last_family_code", famCodeInput);
+
+      document.getElementById("save-status-msg").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("save-status-msg").classList.add("hidden");
+      }, 3000);
+    }
+
+    function searchFamilyScores() {
+      const queryCode = document.getElementById("family-code").value.trim().toUpperCase();
+      if (!queryCode) {
+        alertCustom("Masukkan Kod Keluarga untuk memulakan semakan sejarah.");
+        return;
+      }
+
+      let localScores = [];
+      const saved = localStorage.getItem("bobba_math_scores");
+      if (saved) {
+        localScores = JSON.parse(saved);
+      }
+
+      const filtered = localScores.filter(item => item.familyCode === queryCode);
+
+      document.getElementById("display-family-code").innerText = queryCode;
+      document.getElementById("family-scoreboard-section").classList.remove("hidden");
+
+      const tbody = document.getElementById("family-score-rows");
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-4 text-center text-xs text-slate-400">
+              Tiada sejarah rekod untuk kod ini di peranti ini. Mari mulakan main! 🧋
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.reverse().forEach(row => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-purple-100 hover:bg-purple-50/50 transition-colors";
+        tr.innerHTML = `
+          <td class="p-3 text-xs font-bold text-slate-500">${row.date}</td>
+          <td class="p-3 text-xs font-black text-slate-800">${row.name}</td>
+          <td class="p-3 text-[10px] max-w-[130px] truncate" title="${row.category}">${row.category}</td>
+          <td class="p-3 text-xs uppercase font-black text-yellow-600">${row.difficulty}</td>
+          <td class="p-3 text-xs text-center font-black text-green-600">${row.scoreFraction} (${row.percentage})</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function closeFamilyScore() {
+      document.getElementById("family-scoreboard-section").classList.add("hidden");
+    }
+
+    // ----------------------------------------------------
+    // SYSTEM ALERTS & CONTROLLER BACKS
+    // ----------------------------------------------------
+    function restartSetup() {
+      document.getElementById("page-scoreboard").classList.add("hidden");
+      document.getElementById("page-setup").classList.remove("hidden");
+      document.getElementById("global-back-btn").classList.remove("hidden");
+    }
+
+    function goHome() {
+      document.getElementById("page-scoreboard").classList.add("hidden");
+      document.getElementById("page-setup").classList.add("hidden");
+      document.getElementById("page-game").classList.add("hidden");
+      document.getElementById("page-start").classList.remove("hidden");
+      document.getElementById("global-back-btn").classList.add("hidden");
+    }
+
+    // Interactive Back navigation controller
+    document.getElementById("global-back-btn").onclick = function() {
+      const pSetup = document.getElementById("page-setup");
+      const pGame = document.getElementById("page-game");
+      
+      if (!pGame.classList.contains("hidden")) {
+        pGame.classList.add("hidden");
+        pSetup.classList.remove("hidden");
+      } else if (!pSetup.classList.contains("hidden")) {
+        pSetup.classList.add("hidden");
+        document.getElementById("page-start").classList.remove("hidden");
+        document.getElementById("global-back-btn").classList.add("hidden");
+      }
+    };
+
+    function alertCustom(msg) {
+      const alertBox = document.createElement("div");
+      alertBox.className = "fixed top-6 left-1/2 transform -translate-x-1/2 bg-white border-4 border-pink-400 p-6 rounded-3xl shadow-2xl z-50 text-center space-y-3 max-w-sm w-11/12 animate-bounce";
+      alertBox.innerHTML = `
+        <span class="text-4xl">🧋</span>
+        <p class="font-black text-slate-700">${msg}</p>
+        <button id="close-alert-btn" class="btn-3d bg-pink-500 text-white font-black py-2 px-5 rounded-2xl border-pink-700 text-xs">Okey, Faham!</button>
+      `;
+      document.body.appendChild(alertBox);
+      document.getElementById("close-alert-btn").onclick = () => alertBox.remove();
+    }
+  </script>
+</body>
+</html>
+
